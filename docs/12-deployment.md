@@ -25,7 +25,28 @@ flowchart TB
 | System | Ubuntu Server 24.04 LTS | |
 | Open ports | 80 and 443 to everyone, 22 to your IP only | MySQL and the API are never exposed |
 
-AWS lists `t3.small` as [free tier eligible](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-free-tier-usage.html) for new accounts. It is paid from the sign-up credit, and the free period ends after 6 months or when the credit runs out.
+## Keeping it free
+
+The rule is that hosting must never lead to a bill ([decision 15](decisions/0015-free-plan-only.md)). AWS's **Free account plan** is what guarantees it: AWS states that it [incurs no charges](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html). Usage is taken from the sign-up credit, and when the credit or the six months run out the account closes instead of billing.
+
+```mermaid
+flowchart TD
+    A{Which account plan?} -->|Free| B[Create one server]
+    A -->|Paid or unclear| X[Stop. Create nothing]
+    B --> C[Usage is taken from credit]
+    C --> D{Credit or six months used up?}
+    D -->|No| C
+    D -->|Yes| E[Account closes, no bill]
+    C --> F[Demo finished: delete everything]
+```
+
+| Before creating anything | While it exists | Afterwards |
+|---|---|---|
+| Confirm that the billing page says Free plan and shows credit left | Never choose "Upgrade plan": it [cannot be reversed](https://docs.aws.amazon.com/accounts/latest/reference/upgrade-account.html) | Terminate the instance |
+| Set T3 CPU credits to **Standard**, not Unlimited, so that heavy CPU use slows down instead of using extra credit | Do not join AWS Organizations or set up Control Tower: both upgrade the plan automatically | Release the Elastic IP |
+| Create one instance, one disk and one address, nothing else | Look at the remaining credit | Check that no disk or snapshot is left |
+
+AWS lists `t3.small` as [free tier eligible](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-free-tier-usage.html).
 
 ## First installation
 

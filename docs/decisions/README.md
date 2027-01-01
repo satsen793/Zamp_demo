@@ -18,6 +18,7 @@ One file for each choice that would be expensive to reverse, or that someone wil
 | 12 | [One server with Docker Compose](0012-one-server-with-docker-compose.md) | Deployment |
 | 13 | [Open to read, a code to change](0013-open-reading-coded-writing.md) | Security |
 | 14 | [Work out the order balance, do not store it](0014-derived-balance.md) | Data |
+| 15 | [Host only on the AWS Free account plan](0015-free-plan-only.md) | Deployment |
 
 ## Smaller choices
 
