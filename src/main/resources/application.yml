@@ -1,0 +1,38 @@
+# Default profile: in-memory H2, so `mvn spring-boot:run` needs nothing but Java.
+# The deployed app uses the `mysql` profile.
+spring:
+  application.name: invoice-desk
+  datasource:
+    url: jdbc:h2:mem:invoicedesk;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: none
+    properties.hibernate.jdbc.time_zone: UTC
+  servlet.multipart:
+    max-file-size: 5MB
+    max-request-size: 6MB
+  mvc.problemdetails.enabled: true
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+management.endpoints.web.exposure.include: health
+app:
+  access-code: ${APP_ACCESS_CODE:}
+  pipeline:
+    stage-pause: ${STAGE_PAUSE:500ms}
+  ai:
+    base-url: ${AI_BASE_URL:https://api.groq.com/openai/v1}
+    model: ${AI_MODEL:qwen/qwen3.8-27b}
+    api-key: ${AI_API_KEY:}
+    reasoning-effort: ${AI_REASONING_EFFORT:none}
+    response-format: ${AI_RESPONSE_FORMAT:json_schema}
+    daily-limit: ${AI_DAILY_LIMIT:80}
+---
+spring:
+  config.activate.on-profile: mysql
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:invoicedesk}?connectionTimeZone=UTC
+    username: ${DB_USER:invoicedesk}
+    password: ${DB_PASSWORD}
