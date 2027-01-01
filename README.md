@@ -2,6 +2,8 @@
 
 Takes a vendor invoice as a PDF, checks it against purchase orders, and gives a decision with its reasons: **approved**, **needs review**, or **rejected**. Every step is visible while it runs and kept afterwards.
 
+**Live demo:** <https://3-6-201-22.sslip.io>. Anyone can look; processing an invoice needs an access code.
+
 This repository holds the process, the API and the database. The screens are in [Zamp_demo_frontend](https://github.com/satsen793/Zamp_demo_frontend).
 
 ```mermaid
