@@ -39,10 +39,22 @@ scripts/scenarios.sh http://localhost:8080 results.tsv
 
 It uploads real files, waits for each decision, compares, and can write a table of request, payload, expected and actual results. It resets the demo data before and after, so do not point it at anything you want to keep.
 
+## The live model
+
+Three samples were run on the live server on 1 January 2027 with `qwen/qwen3.8-27b` on Groq. They cover the three kinds of input: clean text, awkward text, and a scan.
+
+| Sample | Decision | Reading time | What it shows |
+|---|---|---|---|
+| Clean invoice | Approved, as expected | 1.0 s | Two lines, tax, PO and bank account all read |
+| Bundled, tax included, no invoice number | Needs review, as expected | 0.5 s | Left the missing number empty instead of inventing one, and saw that tax is inside the price |
+| Scan with no PO number | Needs review, as expected | 2.3 s | Read from the image. OCR took about 6 s on the same file |
+
+This is one run of each, on made-up invoices. It shows that the connection and the schema work, not how accurate the model is. The other four samples have only been run with the fallback reader on the live server. The runs were kept few because of the host's limits on free use.
+
 ## Not tested yet
 
 | Gap | Why |
 |---|---|
-| The live AI model | It needs a key. The same samples should then be run and the results recorded here |
+| The live AI model on the other four samples, and repeated runs | The host's free limits. See above for what was run |
 | A wide range of real invoices | The samples are made up. Accuracy on real vendors has to be measured before anyone relies on it |
 | Heavy load | Out of scope for a demo; see [chapter 13](13-limits-and-next-steps.md) |

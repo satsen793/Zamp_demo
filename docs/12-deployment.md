@@ -1,6 +1,6 @@
 # 12. Deployment
 
-**Status: live since 1 January 2027 at <https://3-6-201-22.sslip.io>**, on AWS in Mumbai (`ap-south-1`). AI reading is off until a key is added, so invoices are read by patterns and OCR ([decision 5](decisions/0005-fallback-reader.md)).
+**Status: live since 1 January 2027 at <https://3-6-201-22.sslip.io>**, on AWS in Mumbai (`ap-south-1`). AI reading is on, with [pattern reading and OCR](decisions/0005-fallback-reader.md) as the fallback.
 
 ```mermaid
 flowchart TB
@@ -103,7 +103,7 @@ If SSH stops answering, your own IP has probably changed. Update the port 22 rul
 
 ## What was checked on the live server
 
-On 1 January 2027, with AI reading off:
+On 1 January 2027, before AI reading was turned on ([results with the live model](11-testing.md#the-live-model)):
 
 | Check | Result |
 |---|---|

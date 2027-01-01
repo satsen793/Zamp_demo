@@ -65,4 +65,4 @@ Where a value is missing it returns null. It never guesses, and the completeness
 
 ## What has been tested
 
-The AI reader is tested against a stand-in server that imitates the host, including its failures. The fallback reader is tested on all the sample PDFs, including the scan. Results with the live model are recorded in [chapter 11](11-testing.md) once a key is configured.
+The AI reader is tested against a stand-in server that imitates the host, including its failures. The fallback reader is tested on all the sample PDFs, including the scan. The first results with the live model are in [chapter 11](11-testing.md#the-live-model).
