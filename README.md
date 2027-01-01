@@ -33,7 +33,3 @@ Scans need [Tesseract](https://github.com/tesseract-ocr/tesseract) when no AI ke
 mvn test                                        # 102 unit and API tests
 scripts/scenarios.sh http://localhost:8080      # 23 scenarios with curl against a running server
 ```
-
-## Read about it
-
-Start at [docs/README.md](docs/README.md). The reasons behind each choice are in the [decision log](docs/decisions/README.md).
