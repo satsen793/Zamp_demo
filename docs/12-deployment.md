@@ -1,6 +1,6 @@
 # 12. Deployment
 
-**Status: prepared and tested in containers locally. Not yet on AWS.**
+**Status: live since 1 January 2027 at <https://3-6-201-22.sslip.io>**, on AWS in Mumbai (`ap-south-1`). AI reading is off until a key is added, so invoices are read by patterns and OCR ([decision 5](decisions/0005-fallback-reader.md)).
 
 ```mermaid
 flowchart TB
@@ -24,6 +24,10 @@ flowchart TB
 | Disk | 20 GB `gp3` | Images, build cache and data |
 | System | Ubuntu Server 24.04 LTS | |
 | Open ports | 80 and 443 to everyone, 22 to your IP only | MySQL and the API are never exposed |
+| CPU credits | Standard | Heavy use slows down instead of using extra credit |
+| Address | One Elastic IP | The link and its certificate survive a stop and start |
+
+The reasons for these settings are in [decision 16](decisions/0016-server-settings.md).
 
 ## Keeping it free
 
@@ -45,6 +49,17 @@ flowchart TD
 | Confirm that the billing page says Free plan and shows credit left | Never choose "Upgrade plan": it [cannot be reversed](https://docs.aws.amazon.com/accounts/latest/reference/upgrade-account.html) | Terminate the instance |
 | Set T3 CPU credits to **Standard**, not Unlimited, so that heavy CPU use slows down instead of using extra credit | Do not join AWS Organizations or set up Control Tower: both upgrade the plan automatically | Release the Elastic IP |
 | Create one instance, one disk and one address, nothing else | Look at the remaining credit | Check that no disk or snapshot is left |
+
+What it uses, at Mumbai list prices on 1 January 2027, running all the time (730 hours a month):
+
+| Item | Price | A month |
+|---|---|---|
+| `t3.small` | $0.0224 an hour | $16.35 |
+| Public IPv4 address | $0.005 an hour | $3.65 |
+| 20 GB `gp3` disk | $0.0912 per GB-month | $1.82 |
+| **Total** | | **about $21.80** |
+
+The $100 sign-up credit therefore lasts about four and a half months, until around the middle of May 2027. That is before the plan itself ends on 1 July. Stopping the server when nobody needs it makes the credit last longer, but the address and the disk are still counted.
 
 AWS lists `t3.small` as [free tier eligible](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-free-tier-usage.html).
 
@@ -82,7 +97,24 @@ Caddy gets a certificate by itself when it has a host name. Without a domain, `s
 | Back up | `docker compose exec mysql sh -c 'mysqldump --no-tablespaces -uinvoicedesk -p$MYSQL_PASSWORD invoicedesk' > backup.sql` |
 | Stop | `docker compose down` (data is kept; adding `-v` deletes it) |
 
-Containers restart by themselves after a crash or a reboot. Each waits until the one it needs is healthy, so the page never appears before the API is ready.
+Containers restart by themselves after a crash or a reboot. On `docker compose up`, each waits until the one it needs is healthy. After a reboot Docker starts them all at once, so for about two minutes the page opens but shows errors until the API is ready.
+
+If SSH stops answering, your own IP has probably changed. Update the port 22 rule in the security group to the new one.
+
+## What was checked on the live server
+
+On 1 January 2027, with AI reading off:
+
+| Check | Result |
+|---|---|
+| The 23 curl scenarios, sent to the public HTTPS address from the server itself | 23 passed, in 46 seconds |
+| Page, API and certificate from another network | Working. HTTP redirects to HTTPS |
+| A change without the access code | Refused with 401 |
+| Ports 3306 and 8080 from outside | Closed |
+| Reboot of the whole server | Everything came back by itself in about two minutes, with the data kept |
+| Scan read with OCR | About 6 seconds of work |
+| Memory in use after the scenarios | 1.3 GB of 1.9 GB |
+| First installation, including both builds | About 9 minutes |
 
 ## Settings
 

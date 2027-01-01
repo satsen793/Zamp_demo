@@ -1,6 +1,6 @@
 # 12. One server with Docker Compose
 
-**Date:** 1 January 2027 · **Status:** accepted, not yet deployed
+**Date:** 1 January 2027 · **Status:** accepted, deployed on 1 January 2027
 
 ## Situation
 The app needs a public address, at close to no cost, that is simple to start and repair.
